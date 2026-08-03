@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Naman Kumar | Portfolio</title>
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
+        <header class="site-header">
+            <nav class="navbar">
+                <a class="logo" href="#home">Naman Kumar</a>
+                <!-- CSS-only mobile menu button -->
+                <input class="menu-toggle" type="checkbox" id="menu-toggle" aria-label="Open navigation menu">
+                <label class="menu-button" for="menu-toggle">☰ Menu</label>
+                <div class="menu-content">
+                    <ul class="nav-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#about">About Me</a></li>
+                        <li><a href="#skills">Skills</a></li>
+                        <li><a href="#projects">Projects</a></li>
+                        <li><a href="#experience">Experience</a></li>
+                        <li><a href="#contact">Contact</a></li>
+                    </ul>
+
+                    <a class="resume-button" href="assets/Naman-Kumar-Resume.pdf" target="_blank" rel="noopener noreferrer">View Resume</a>
+                </div>
+            </nav>
+        </header>
+        <!-- MAIN CONTENT -->
+        <main id="main-content">
+            <section id="home" class="home-section">
+                <div class="home-content">
+                    <h1>NAMAN KUMAR</h1>
+                    <p class="punch-line">Building software that organizes, protects and connects.</p>
+                    <p class="home-description">I am a Computer Science and Engineering student at National Institute of Technology, Warangal, interested in artificial intelligence, cybersecurity, full-stack development and competitive programming.</p>
+                    <div class="social-links">
+                        <a href="https://github.com/namankvin" target="_blank" rel="noopener noreferrer">GitHub</a>
+                        <a href="https://www.linkedin.com/in/naman-kumar-5634321aa/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://leetcode.com/u/namankvin/" target="_blank" rel="noopener noreferrer">LeetCode</a>
+                    </div>
+                </div>
+                <div class="home-image">
+                    <img src="assets/naman-profile.jpeg" alt="Portrait of Naman Kumar">
+                </div>
+            </section>
+            <!-- ABOUT ME SECTION -->
+            <section id="about" class="about-section">
+                <header class="section-heading">
+                    <h2>About Me</h2>
+                </header>
+                <!-- ABOUT PART 1: TABLE TENNIS -->
+                <article class="about-row table-tennis-row">
+                    <div class="about-text">
+                        <p class="about-number">01</p>
+                        <h3>Table Tennis and Sports</h3>
+                        <p>Table tennis has been an important part of my journey. It has taught me discipline, consistency, concentration and the importance of performing under pressure.</p>
+                        <p>I represented my school at the CBSE National level and secured third place in Mixed Doubles Under-17. I have also served as the captain at the All India Inter NIT Table Tennis Sports Meet.</p>
+                        <p>The experiences I gained through competitive sports have helped me become a better team member, leader and problem solver.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="assets/table-tennis-photo.png" alt="Naman Kumar participating in a table tennis competition">
+                    </div>
+                </article>
+                <!-- ABOUT PART 2: COLLEGE -->
+                <article class="about-row college-row">
+                    <div class="about-image">
+                        <img src="assets/nit-warangal.jpeg" alt="National Institute of Technology Warangal campus">
+                    </div>
+                    <div class="about-text">
+                        <p class="about-number">02</p>
+                        <h3>Life at NIT Warangal</h3>
+                        <p>I am pursuing a Bachelor of Technology in Computer Science and Engineering at National Institute of Technology, Warangal.</p>
+                        <p>My coursework includes Data Structures and Algorithms, Object-Oriented Programming, Database Management Systems and Operating Systems.</p>
+                        <p>College has given me opportunities to improve my technical knowledge, participate in competitive programming, work on software projects and collaborate with students who have different interests and skills.</p>
+                        <p>I currently have a CGPA of 8.61 and continue to focus on strengthening both my theoretical understanding and practical development skills.</p>
+                    </div>
+                </article>
+                <!--ABOUT PART 3: LEARNING AND INTERESTS -->
+                <article class="about-row interests-row">
+                    <div class="about-text">
+                        <p class="about-number">03</p>
+                        <h3>Learning and Interests</h3>
+                        <p>I enjoy learning by building projects and understanding how different parts of a software system work together.</p>
+                        <p>My main areas of interest are artificial intelligence, cybersecurity, full-stack development and competitive programming.</p>
+                        <p>I am especially interested in developing software that solves real problems, protects users and improves everyday processes.</p>
+                        <ul class="interest-list">
+                            <li>Artificial Intelligence</li>
+                            <li>Cybersecurity</li>
+                            <li>Competitive Programming</li>
+                            <li>Full-Stack Development</li>
+                            <li>Problem Solving</li>
+                            <li>Sports Technology</li>
+                        </ul>
+                    </div>
+                    <div class="interest-images">
+                        <img src="assets/programming-workspace.webp" alt="Programming workspace representing software development">
+                        <img src="assets/cybersecurity.png" alt="Visual representation of artificial intelligence">
+                    </div>
+                </article>
+            </section>
+            <!-- SKILLS SECTION -->
+            <section id="skills" class="skills-section">
+                <header class="section-heading">
+                    <h2>Skills</h2>
+                    <p class="section-description">The technologies and tools I have used while solving problems and developing projects.</p>
+                </header>
+                <!-- LANGUAGES MARQUEE -->
+                <article class="skill-category">
+                    <h3>Programming Languages</h3>
+                    <div class="marquee-container">
+                        <ul class="marquee-track">
+                            <li class="skill-item">
+                                <span>C++</span>
+                            </li>
+                            <li class="skill-item">
+                                <span>Java</span>
+                            </li>
+                            <li class="skill-item">
+                                <span>Python</span>
+                            </li>
+                            <li class="skill-item">
+                                <span>SQL</span>
+                            </li>
+                            <!-- Duplicate items help create a continuous CSS marquee -->
+                            <li class="skill-item duplicate" aria-hidden="true">
+                                <span>C++</span>
+                            </li>
+                            <li class="skill-item duplicate" aria-hidden="true">
+                                <span>Java</span>
+                            </li>
+                            <li class="skill-item duplicate" aria-hidden="true">
+                                <span>Python</span>
+                            </li>
+                            <li class="skill-item duplicate" aria-hidden="true">
+                                <span>SQL</span>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+                <!--FRAMEWORKS AND LIBRARIES MARQUEE-->
+                <article class="skill-category">
+                    <h3>Frameworks and Libraries</h3>
+                    <div class="marquee-container">
+                        <ul class="marquee-track reverse-marquee">
+                            <li class="skill-item">
+                                <span>FastAPI</span>
+                            </li>
+                            <li class="skill-item">
+                                <span>Electron</span>
+                            </li>
+                            <li class="skill-item">
+                                <span>SQLAlchemy</span>
+                            </li>
+                            <li class="skill-item">
+                                <span>NextAuth</span>
+                            </li>
+                            <li class="skill-item">
+                                <span>Sentence Transformers</span>
+                            </li>
+                            <li class="skill-item">
+                                <span>NumPy</span>
+                            </li>
+                            <!-- Duplicated items for continuous movement -->
+                            <li class="skill-item duplicate" aria-hidden="true">
+                                <span>FastAPI</span>
+                            </li>
+                            <li class="skill-item duplicate" aria-hidden="true">
+                                <span>Electron</span>
+                            </li>
+                            <li class="skill-item duplicate" aria-hidden="true">
+                                <span>SQLAlchemy</span>
+                            </li>
+                            <li class="skill-item duplicate" aria-hidden="true">
+                                <span>NextAuth</span>
+                            </li>
+                            <li class="skill-item duplicate" aria-hidden="true">
+                                <span>Sentence Transformers</span>
+                            </li>
+                            <li class="skill-item duplicate" aria-hidden="true">
+                                <span>NumPy</span>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+                <!--DATABASES AND TOOLS MARQUEE-->
+                <article class="skill-category">
+                    <h3>Databases and Developer Tools</h3>
+                    <div class="marquee-container">
+                        <ul class="marquee-track">
+                            <li class="skill-item">
+                                <span>MongoDB</span>
+                            </li>
+                            <li class="skill-item">
+                                <span>SQLite</span>
+                            </li>
+                            <li class="skill-item">
+                                <span>MySQL</span>
+                            </li>
+                            <li class="skill-item">
+                                <span>Oracle SQL</span>
+                            </li>
+                            <li class="skill-item">
+                                <span>Git</span>
+                            </li>
+                            <li class="skill-item">
+                                <span>GitHub</span>
+                            </li>
+                            <li class="skill-item">
+                                <span>VS Code</span>
+                            </li>
+                            <!-- Duplicated items for continuous movement -->
+                            <li class="skill-item duplicate" aria-hidden="true">
+                                <span>MongoDB</span>
+                            </li>
+                            <li class="skill-item duplicate" aria-hidden="true">
+                                <span>SQLite</span>
+                            </li>
+                            <li class="skill-item duplicate" aria-hidden="true">
+                                <span>MySQL</span>
+                            </li>
+                            <li class="skill-item duplicate" aria-hidden="true">
+                                <span>Oracle SQL</span>
+                            </li>
+                            <li class="skill-item duplicate" aria-hidden="true">
+                                <span>Git</span>
+                            </li>
+                            <li class="skill-item duplicate" aria-hidden="true">
+                                <span>GitHub</span>
+                            </li>
+                            <li class="skill-item duplicate" aria-hidden="true">
+                                <span>VS Code</span>
+                            </li>
+                        </ul>
+                    </div>
+                </article>
+            </section>
+            <!--PROJECTS SECTION-->
+            <section id="projects" class="projects-section">
+                <header class="section-heading">
+                    <h2>Projects</h2>
+                    <p class="section-description">Some of the projects through which I have explored artificial intelligence, cybersecurity and full-stack development.</p>
+                </header>
+                <div class="project-grid">
+                    <!--PROJECT 1-->
+                    <article class="project-card">
+                        <div class="project-content">
+                            <p class="project-category">Artificial Intelligence</p>
+                            <h3>FileMind AI</h3>
+                            <p>An AI-powered local file organizer with semantic search and intelligent file-move planning.</p>
+                            <p>FileMind scans folders, extracts file information, stores metadata and helps users find and organize their files using semantic retrieval.</p>
+                            <ul class="technology-list">
+                                <li>Python</li>
+                                <li>FastAPI</li>
+                                <li>SQLite</li>
+                                <li>React</li>
+                                <li>Electron</li>
+                                <li>Sentence Transformers</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://github.com/namankvin/AI-File-Organizer" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+                    <!--PROJECT 2-->
+                    <article class="project-card">
+                        <div class="project-content">
+                            <p class="project-category">Cybersecurity</p>
+                            <h3>ThreatLens</h3>
+                            <p>A real-time phishing and malicious website detection Chrome extension.</p>
+                            <p>ThreatLens evaluates active websites using URL patterns, webpage content, redirect behaviour, JavaScript signals and threat-intelligence information.</p>
+                            <ul class="technology-list">
+                                <li>Chrome Extension</li>
+                                <li>FastAPI</li>
+                                <li>Python</li>
+                                <li>Threat Intelligence APIs</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://github.com/namankvin/Website-Phishing-Detector" target="_blank" rel="noopener noreferrer">GitHub</a>
+                            </div>
+                        </div>
+                    </article>
+                    <!--PROJECT 3-->
+                    <article class="project-card">
+                        <div class="project-content">
+                            <p class="project-category">Full-Stack Development</p>
+                            <h3>Spintt Sports Academy Management Platform</h3>
+                            <p>A full-stack platform for tournaments, coaching, bookings, sales tracking and administrative operations.</p>
+                            <p>The platform supports tournament scheduling, coaching management, table booking, payment records, authentication and separate administrator and user flows.</p>
+                            <ul class="technology-list">
+                                <li>Next.js</li>
+                                <li>MongoDB</li>
+                                <li>Mongoose</li>
+                                <li>NextAuth</li>
+                                <li>Tailwind CSS</li>
+                            </ul>
+                            <div class="project-links">
+                                <a href="https://github.com/namankvin/Spin-TT-Project" target="_blank" rel="noopener noreferrer">GitHub</a>
+                                <a href="https://spin-tt-project.onrender.com/" target="_blank" rel="noopener noreferrer">Live Demo</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </section>
+            <!--EXPERIENCE AND ACHIEVEMENTS SECTION-->
+            <section id="experience" class="experience-section">
+                <header class="section-heading">
+                    <h2>Experience and Achievements</h2>
+                </header>
+                <div class="experience-layout">
+                    <!-- Text on the left -->
+                    <div class="experience-content">
+                        <!-- Positions of responsibility -->
+                        <article class="experience-block">
+                            <h3>Positions of Responsibility</h3>
+                            <ul class="experience-list">
+                                <li>
+                                    <h4>Executive Member, Robotics Club</h4>
+                                    <p>October 2025 - Present</p>
+                                </li>
+                                <li>
+                                    <h4>Captain, All India Inter NIT Table Tennis Sports Meet</h4>
+                                    <p>October 2025</p>
+                                </li>
+                            </ul>
+                        </article>
+                        <!-- Achievements -->
+                        <article class="experience-block">
+                            <h3>Achievements</h3>
+                            <ul class="achievement-list">
+                                <li>
+                                    <h4>LeetCode Contest Rating: 1811</h4>
+                                    <p>Achieved through regular competitive programming practice and participation in contests.</p>
+                                </li>
+                                <li>
+                                    <h4>OkCredit Finternship Programme: Rank 56 Nationwide</h4>
+                                    <p>Secured a nationwide rank of 56 and received an INR 1,000 prize.</p>
+                                </li>
+                                <li>
+                                    <h4>CBSE Nationals Mixed Doubles Under-17: Third Place</h4>
+                                    <p>Secured third place at the national-level mixed doubles table tennis competition.</p>
+                                </li>
+                            </ul>
+                        </article>
+                    </div>
+                    <!-- Two relevant pictures on the right -->
+                    <div class="experience-images">
+                        <figure>
+                            <img src="assets/table-tennis-achievement.jpeg" alt="Naman Kumar at a table tennis competition">
+                        </figure>
+                        <figure>
+                            <img src="assets/programming-achievement.jpg" alt="Programming contest achievement">
+                        </figure>
+                    </div>
+                </div>
+            </section>
+            <!--CONTACT SECTION-->
+            <section id="contact" class="contact-section">
+                <header class="section-heading">
+                    <p class="section-label">Contact</p>
+                    <h2>Let's Connect</h2>
+                    <p class="section-description">Feel free to contact me regarding internships, projects, competitions, technical discussions or collaboration opportunities.</p>
+                </header>
+                <div class="contact-layout">
+                    <!-- Contact information -->
+                    <div class="contact-information">
+                        <h3>Contact Information</h3>
+                        <address>
+                            <div class="contact-item">
+                                <h4>Personal Email</h4>
+                                <a href="mailto:namank1506@gmail.com">namank1506@gmail.com</a>
+                            </div>
+                            <div class="contact-item">
+                                <h4>College Email</h4>
+                                <a href="mailto:nk24csb0a48@student.nitw.ac.in">nk24csb0a48@student.nitw.ac.in</a>
+                            </div>
+                            <div class="contact-item">
+                                <h4>Phone Number</h4>
+                                <a href="tel:+918295550577">+91-8295550577</a>
+                            </div>
+                            <div class="contact-item">
+                                <h4>GitHub</h4>
+                                <a href="https://github.com/namankvin" target="_blank" rel="noopener noreferrer">github.com/namankvin</a>
+                            </div>
+                            <div class="contact-item">
+                                <h4>LinkedIn</h4>
+                                <a href="https://www.linkedin.com/in/naman-kumar-5634321aa/" target="_blank" rel="noopener noreferrer">LinkedIn Profile</a>
+                            </div>
+                            <div class="contact-item">
+                                <h4>Location</h4>
+                                <p>National Institute of Technology, Warangal, Telangana, India</p>
+                            </div>
+                        </address>
+                    </div>
+                    <!-- Accessible contact form -->
+                    <form class="contact-form" action="#" method="post">
+                        <h3>Send a Message</h3>
+                        <div class="form-group">
+                            <label for="visitor-name">Name</label>
+                            <input type="text" id="visitor-name" name="visitor-name" autocomplete="name" required="">
+                        </div>
+                        <div class="form-group">
+                            <label for="visitor-email">Email</label>
+                            <input type="email" id="visitor-email" name="visitor-email" autocomplete="email" required="">
+                        </div>
+                        <div class="form-group">
+                            <label for="message-subject">Subject</label>
+                            <input type="text" id="message-subject" name="message-subject" required="">
+                        </div>
+                        <div class="form-group">
+                            <label for="visitor-message">Message</label>
+                            <textarea id="visitor-message" name="visitor-message" rows="6" required=""></textarea>
+                        </div>
+                        <button type="submit">Send Message</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+        <!--FOOTER-->
+        <footer class="site-footer">
+            <div class="footer-content">
+                <div class="footer-links">
+                    <a href="#home">Back to Top</a>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
