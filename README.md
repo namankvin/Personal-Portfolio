@@ -298,7 +298,3 @@ The required 2-3 minute recording should show:
 5. The saved submission returned by `GET /api/contact`.
 6. The Projects page showing its visible error state after the backend is stopped.
 7. Normal project loading again after the backend is restarted.
-
-## AI assistance disclosure
-
-An AI coding assistant was used to help explain, generate, integrate and test parts of the Node.js/Express backend and React API integration. The generated changes were reviewed against the assignment requirements and verified using API, lint and build checks.
