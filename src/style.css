@@ -374,6 +374,22 @@ section {
     gap: 25px;
 }
 
+.api-status {
+    width: 86%;
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 18px;
+    background-color: var(--light-blue);
+    border: 2px solid var(--slate-blue);
+    border-radius: 12px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.api-error {
+    color: var(--error);
+}
+
 .project-card {
     background-color: var(--light-blue);
     border: 2px solid var(--slate-blue);
@@ -923,6 +939,15 @@ section {
     padding: 10px;
     background-color: var(--mint);
     color: var(--slate-blue);
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+.form-server-error {
+    margin-top: 15px;
+    padding: 10px;
+    color: var(--error);
+    border: 2px solid var(--error);
     border-radius: 8px;
     font-weight: bold;
 }

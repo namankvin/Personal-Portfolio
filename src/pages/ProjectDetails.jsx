@@ -1,13 +1,59 @@
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import API_URL from '../config.js';
 
-function ProjectDetails({ projects }) {
+function ProjectDetails() {
     const { projectId } = useParams();
-    const project = projects.find((item) => item.id === projectId);
+    const [project, setProject] = useState(null);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState("");
 
-    if (!project) {
+    useEffect(() => {
+        let ignoreResult = false;
+
+        async function loadProject() {
+            try {
+                const response = await fetch(`${API_URL}/api/projects/${projectId}`);
+                const responseData = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(responseData.error || "Could not load project.");
+                }
+
+                if (!ignoreResult) {
+                    setProject(responseData);
+                }
+            } catch (requestError) {
+                if (!ignoreResult) {
+                    setError(requestError.message || "Could not connect to the project server.");
+                }
+            } finally {
+                if (!ignoreResult) {
+                    setLoading(false);
+                }
+            }
+        }
+
+        loadProject();
+
+        return () => {
+            ignoreResult = true;
+        };
+    }, [projectId]);
+
+    if (loading) {
         return (
             <section className="not-found-section">
-                <h1>Project Not Found</h1>
+                <h1>Loading project...</h1>
+            </section>
+        );
+    }
+
+    if (error || !project) {
+        return (
+            <section className="not-found-section">
+                <h1>{error === "Project not found" ? "Project Not Found" : "Could Not Load Project"}</h1>
+                <p role="alert">{error}</p>
                 <Link className="page-link" to="/projects">Back to Projects</Link>
             </section>
         );

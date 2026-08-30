@@ -1,159 +1,304 @@
-# Naman Kumar — React Portfolio
+# Naman Kumar - Full-Stack Portfolio
 
-## Project Overview
+## Project overview
 
-This project is a responsive multi-page personal portfolio developed using React, JavaScript, JSX, CSS, Vite and React Router. It presents my background, interests, skills, projects, achievements, resume and contact information.
+This project is a responsive React portfolio connected to a Node.js and Express backend. The backend provides project data through REST API endpoints and stores contact-form submissions in a JSON file.
 
-The portfolio was adapted from my previous HTML and CSS portfolio and converted into reusable React components.
+The frontend retains the routing, responsive layout, theme toggle, project cards, project-detail pages, contact page and custom 404 page from the original React portfolio.
 
-## Setup and Running
+## Technology used
 
-1. Open the project folder in the terminal.
+### Frontend
 
-2. Install the required dependencies:
+- React
+- React Router
+- Vite
+- JavaScript
+- CSS
+- Plain `fetch` inside `useEffect`
 
-   npm install
+### Backend
 
-3. Start the development server:
+- Node.js
+- Express
+- CORS
+- dotenv
+- JSON-file storage
 
-   npm run dev
+No database, ORM, authentication or external data-fetching library is used.
 
-4. Open the localhost URL displayed by Vite in the browser.
+## Project structure
 
-5. To create a production build:
+```text
+portfolio/
+├── public/
+├── src/
+│   ├── components/
+│   ├── pages/
+│   ├── App.jsx
+│   ├── config.js
+│   └── style.css
+├── server/
+│   ├── data/
+│   │   ├── contact-submissions.json
+│   │   └── projects.js
+│   ├── .env.example
+│   ├── package.json
+│   └── server.js
+├── .env.example
+├── API_TESTS.md
+├── package.json
+└── README.md
+```
 
-   npm run build
+## Prerequisites
 
-## Project Structure
+- Node.js 18 or newer
+- npm
 
-The project is divided into reusable components, pages and data files.
+## Environment configuration
 
-- `src/components` contains reusable components such as Navbar, Footer, ProjectCard, ProjectLinks and ContactForm.
-- `src/pages` contains the routed pages such as Home, About, Skills, Projects, Experience, Contact, ProjectDetails and NotFound.
-- `src/data/projects.js` stores the project data used to dynamically generate project cards.
-- `App.jsx` contains the application's routes and top-level theme state.
-- `main.jsx` connects the React application to the root element in index.html.
+The real `.env` files are excluded from Git. Create them by copying the example files.
 
-## Component Tree
+### Backend environment
 
-App
-- Navbar
-- Routes
-  - Home
-  - About
-  - Skills
-  - Projects
-    - ProjectCard
-      - ProjectLinks
-  - ProjectDetails
-  - Experience
-  - Contact
-    - ContactForm
-  - NotFound
-- Footer
+Create `server/.env`:
 
-## React Router
+```env
+PORT=5001
+ALLOWED_ORIGIN=http://localhost:5173
+DATA_FILE=./data/contact-submissions.json
+```
 
-React Router is used to provide navigation without performing full-page browser reloads.
+- `PORT` is the Express server port.
+- `ALLOWED_ORIGIN` is the frontend origin accepted by CORS.
+- `DATA_FILE` is the contact-submission JSON file path relative to the server folder.
 
-The application contains the following routes:
+### Frontend environment
 
-- `/Home` - Home page
-- `/about` - About page
-- `/skills` - Skills page
-- `/projects` - Projects page
-- `/projects/:projectId` - Dynamic project details page
-- `/experience` - Experience and Achievements page
-- `/contact` - Contact page
-- `*` - 404 Not Found page
+Create `.env` in the main project folder:
 
-The dynamic project route uses `useParams` to retrieve the project ID from the URL and display the corresponding project.
+```env
+VITE_API_URL=http://localhost:5001
+```
 
-## Components and Props
+## Installation
 
-Project information is stored as an array of JavaScript objects in `src/data/projects.js`.
+Install the frontend dependencies from the main project folder:
 
-The Projects page uses the `map()` method to iterate through the project array and generate a reusable ProjectCard component for every project.
+```bash
+npm install
+```
 
-The ProjectCard receives its project information through props rather than containing hardcoded project information.
+Install the backend dependencies:
 
-## Prop Drilling
+```bash
+cd server
+npm install
+```
 
-Project data is passed through multiple component levels.
+## Running the application
 
-The data flow is:
+The application uses two terminals.
 
-App → Projects → ProjectCard → ProjectLinks
+### Terminal 1 - backend
 
-App passes the projects array to Projects. Projects passes individual project properties to ProjectCard, and ProjectCard passes link information to the ProjectLinks component.
+```bash
+cd server
+npm run dev
+```
 
-This demonstrates prop drilling across multiple component levels.
+The API will run at `http://localhost:5001`.
 
-## State Management
+For normal execution without automatic restarting, use:
 
-The application uses the React `useState` Hook for multiple independent pieces of state.
+```bash
+npm start
+```
 
-### Theme State
+### Terminal 2 - frontend
 
-The current light or dark theme is stored in the App component. The theme and toggle function are passed to Navbar through props.
+From the main project folder:
 
-### Project Details State
+```bash
+npm run dev
+```
 
-Each ProjectCard contains its own `showDetails` state. This allows each project's View Details button to work independently without affecting the other project cards.
+Open the Vite address shown in the terminal, normally `http://localhost:5173`.
 
-### Contact Form State
+## Data storage
 
-The ContactForm uses state to store the user's name, email and message. It also contains validation and error state.
+Projects are stored only on the backend in `server/data/projects.js`. The React frontend no longer contains a duplicate project-data array.
 
-The submit button remains disabled until the required fields contain valid information.
+Valid contact messages are stored in `server/data/contact-submissions.json`. The server creates this file with an empty array if it is missing. JSON-file storage was chosen because it is simple, requires no database and keeps submissions after a server restart.
 
-## useEffect Hooks
+## API endpoints
 
-### Home Loading Effect
+### `GET /`
 
-The Home component uses `useEffect` with an empty dependency array to simulate a brief loading sequence when the component mounts.
+Checks whether the API is running.
 
-A one-second `setTimeout` is used before displaying the Home content.
+Example response - HTTP 200:
 
-The effect contains a cleanup function using `clearTimeout`.
+```json
+{
+  "status": "ok"
+}
+```
 
-### Theme Persistence
+### `GET /api/projects`
 
-The App component uses another `useEffect` that runs whenever the theme state changes.
+Returns all portfolio projects.
 
-The selected theme is stored in `localStorage`. When the website is opened again, the saved theme preference is read and restored.
+Example response - HTTP 200:
 
-## Design and Responsiveness
+```json
+[
+  {
+    "id": "filemind",
+    "category": "Artificial Intelligence",
+    "title": "FileMind AI",
+    "description": "An AI-powered local file organizer with semantic search and intelligent file-move planning.",
+    "details": "FileMind scans folders, extracts file information, stores metadata and helps users find and organize files using semantic retrieval and intelligent move suggestions.",
+    "techStack": ["Python", "FastAPI", "SQLite", "React", "Electron", "Sentence Transformers"],
+    "image": "/assets/programming-workspace.webp",
+    "link": "https://github.com/namankvin/AI-File-Organizer",
+    "liveLink": ""
+  }
+]
+```
 
-The website uses peach, light blue, mint, slate blue and white as its main colour palette.
+The real response contains at least three project objects.
 
-Flexbox and CSS Grid are used to create the page layouts.
+### `GET /api/projects/:id`
 
-Responsive breakpoints are provided at:
+Returns the project whose `id` matches the URL parameter.
 
-- 768px for tablets
-- 480px for mobile devices
+Example request:
 
-Multi-column layouts stack vertically on smaller screens and the navigation changes into a mobile menu.
+```http
+GET /api/projects/filemind
+```
 
-## Accessibility
+An existing ID returns HTTP 200 with the project object. An unknown ID returns HTTP 404:
 
-The website uses semantic HTML elements including `header`, `nav`, `main`, `section`, `article` and `footer`.
+```json
+{
+  "error": "Project not found"
+}
+```
 
-Form inputs use associated labels, images contain alternative text, and navigation is implemented using React Router Link and NavLink components.
+### `POST /api/contact`
 
-## Known Limitations
+Validates and stores a contact submission.
 
-- The contact form performs client-side validation but does not send the message to a backend or external email service.
-- The mobile navigation menu is based on the existing checkbox-based responsive navigation implementation.
-- Project information is stored locally rather than being retrieved from an external API.
+Example request body:
 
-## AI Assistance Disclosure
+```json
+{
+  "name": "Test User",
+  "email": "test@example.com",
+  "message": "Hello from the portfolio form."
+}
+```
 
-Generative AI was used as a learning and debugging aid while converting the original HTML and CSS portfolio into React.
+Example success response - HTTP 201:
 
-It was used to understand React components, JSX, props, prop drilling, JavaScript arrays and objects, the `map()` method, `useState`, `useEffect`, React Router, controlled forms and project organization.
+```json
+{
+  "message": "Message submitted successfully.",
+  "submission": {
+    "id": "1788080000000",
+    "name": "Test User",
+    "email": "test@example.com",
+    "message": "Hello from the portfolio form.",
+    "submittedAt": "2026-08-30T12:00:00.000Z"
+  }
+}
+```
 
-The code, project structure and functionality were reviewed and adapted while learning how each part works.
+Missing fields or an invalid email return HTTP 400 with a field-specific response:
 
-Video Link - https://drive.google.com/file/d/1cS2vNqhundvRsNSf5TWHshqjtyYzJlLW/view?usp=drive_link
+```json
+{
+  "field": "email",
+  "error": "Enter a valid email address."
+}
+```
+
+### `GET /api/contact`
+
+Returns every stored contact submission.
+
+Example response - HTTP 200:
+
+```json
+[
+  {
+    "id": "1788080000000",
+    "name": "Test User",
+    "email": "test@example.com",
+    "message": "Hello from the portfolio form.",
+    "submittedAt": "2026-08-30T12:00:00.000Z"
+  }
+]
+```
+
+**Security note:** this endpoint intentionally has no authentication because the assignment requires it for verification. It is an open endpoint and would need authentication before use in a real production application.
+
+### Undefined routes
+
+An undefined route returns HTTP 404 with JSON:
+
+```json
+{
+  "error": "Route not found"
+}
+```
+
+Malformed JSON and unexpected server errors are handled by centralized error middleware. They return JSON instead of an HTML error page or stack trace, and the server continues running.
+
+## Frontend API behavior
+
+- The Projects page fetches data from `GET /api/projects` inside `useEffect`.
+- It displays a loading message while waiting.
+- It displays a visible error if the backend is unavailable.
+- The project-detail page reads the ID with `useParams` and fetches `GET /api/projects/:id`.
+- Unknown project IDs display a clear Project Not Found screen.
+- The Contact form sends JSON to `POST /api/contact`.
+- Successful submissions clear the form and display confirmation.
+- Backend validation messages are displayed to the user.
+
+## API testing
+
+All required success and failure tests are listed in [`API_TESTS.md`](API_TESTS.md). Start the backend before running them.
+
+## Verification commands
+
+Frontend lint check:
+
+```bash
+npm run lint
+```
+
+Frontend production build:
+
+```bash
+npm run build
+```
+
+## Screen-recording checklist
+
+The required 2-3 minute recording should show:
+
+1. The backend and frontend running in separate terminals.
+2. The Projects page loading data from the live backend.
+3. A direct project-detail URL loading correctly after refresh.
+4. A successful contact-form submission.
+5. The saved submission returned by `GET /api/contact`.
+6. The Projects page showing its visible error state after the backend is stopped.
+7. Normal project loading again after the backend is restarted.
+
+## AI assistance disclosure
+
+An AI coding assistant was used to help explain, generate, integrate and test parts of the Node.js/Express backend and React API integration. The generated changes were reviewed against the assignment requirements and verified using API, lint and build checks.

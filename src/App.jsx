@@ -10,7 +10,6 @@ import ProjectDetails from './pages/ProjectDetails.jsx';
 import Experience from './pages/Experience.jsx';
 import Contact from './pages/Contact.jsx';
 import NotFound from './pages/NotFound.jsx';
-import projects from './data/projects.js';
 
 function App() {
     const [theme, setTheme] = useState(() => {
@@ -36,8 +35,8 @@ function App() {
                     <Route path="/Home" element={<Home/>}/>
                     <Route path="/about" element={<About/>}/>
                     <Route path="/skills" element={<Skills/>}/>
-                    <Route path="/projects" element={<Projects projects={projects}/>}/>
-                    <Route path="/projects/:projectId" element={<ProjectDetails projects={projects}/>}/>
+                    <Route path="/projects" element={<Projects/>}/>
+                    <Route path="/projects/:projectId" element={<ProjectDetails/>}/>
                     <Route path="/experience" element={<Experience/>}/>
                     <Route path="/contact" element={<Contact/>}/>
                     <Route path="*" element={<NotFound/>}/>

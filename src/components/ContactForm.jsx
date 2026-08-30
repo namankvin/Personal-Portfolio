@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import API_URL from '../config.js';
 
 function ContactForm() {
     const [formData, setFormData] = useState({
@@ -9,6 +10,8 @@ function ContactForm() {
 
     const [errors, setErrors] = useState({});
     const [submitted, setSubmitted] = useState(false);
+    const [serverError, setServerError] = useState("");
+    const [sending, setSending] = useState(false);
 
     function validate(data) {
         const newErrors = {};
@@ -37,21 +40,48 @@ function ContactForm() {
         setFormData(updatedData);
         setErrors(validate(updatedData));
         setSubmitted(false);
+        setServerError("");
     }
 
-    function handleSubmit(event) {
+    async function handleSubmit(event) {
         event.preventDefault();
 
         const newErrors = validate(formData);
         setErrors(newErrors);
+        setSubmitted(false);
+        setServerError("");
 
-        if (Object.keys(newErrors).length === 0) {
+        if (Object.keys(newErrors).length > 0) {
+            return;
+        }
+
+        setSending(true);
+
+        try {
+            const response = await fetch(`${API_URL}/api/contact`, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(formData)
+            });
+            const responseData = await response.json();
+
+            if (!response.ok) {
+                throw new Error(responseData.error || "Message could not be submitted.");
+            }
+
             setSubmitted(true);
             setFormData({
                 name: "",
                 email: "",
                 message: ""
             });
+            setErrors({});
+        } catch (requestError) {
+            setServerError(requestError.message || "Could not connect to the contact server.");
+        } finally {
+            setSending(false);
         }
     }
 
@@ -84,9 +114,12 @@ function ContactForm() {
                 {errors.message && <p className="error-message">{errors.message}</p>}
             </div>
 
-            <button type="submit" disabled={!isFormValid}>Send Message</button>
+            <button type="submit" disabled={!isFormValid || sending}>
+                {sending ? "Sending..." : "Send Message"}
+            </button>
 
-            {submitted && <p className="form-success">Message submitted successfully.</p>}
+            {serverError && <p className="form-server-error" role="alert">{serverError}</p>}
+            {submitted && <p className="form-success" role="status">Message submitted successfully.</p>}
         </form>
     );
 }
