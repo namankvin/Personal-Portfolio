@@ -155,3 +155,5 @@ Generative AI was used as a learning and debugging aid while converting the orig
 It was used to understand React components, JSX, props, prop drilling, JavaScript arrays and objects, the `map()` method, `useState`, `useEffect`, React Router, controlled forms and project organization.
 
 The code, project structure and functionality were reviewed and adapted while learning how each part works.
+
+Video Link - https://drive.google.com/file/d/1cS2vNqhundvRsNSf5TWHshqjtyYzJlLW/view?usp=drive_link
