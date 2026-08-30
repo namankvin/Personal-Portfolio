@@ -286,15 +286,3 @@ Frontend production build:
 ```bash
 npm run build
 ```
-
-## Screen-recording checklist
-
-The required 2-3 minute recording should show:
-
-1. The backend and frontend running in separate terminals.
-2. The Projects page loading data from the live backend.
-3. A direct project-detail URL loading correctly after refresh.
-4. A successful contact-form submission.
-5. The saved submission returned by `GET /api/contact`.
-6. The Projects page showing its visible error state after the backend is stopped.
-7. Normal project loading again after the backend is restarted.
