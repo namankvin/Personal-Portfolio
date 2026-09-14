@@ -286,3 +286,5 @@ Frontend production build:
 ```bash
 npm run build
 ```
+
+Video Link - https://drive.google.com/file/d/11osREvQjrUAzwDx-krSntMRTCc0PebWV/view?usp=sharing
